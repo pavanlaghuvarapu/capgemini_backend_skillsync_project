@@ -1,0 +1,32 @@
+# Maven
+target/
+*/target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build files
+*.class
+
+# Temporary files
+*.tmp
+
+# Environment files
+.env

@@ -1,0 +1,3 @@
+package com.skillsync.session.repository;
+import com.skillsync.session.entity.Review; import org.springframework.data.domain.*; import org.springframework.data.jpa.repository.JpaRepository; import org.springframework.data.jpa.repository.Query; import org.springframework.data.repository.query.Param;
+public interface ReviewRepository extends JpaRepository<Review,Long>{ boolean existsBySessionIdAndReviewerEmail(Long sessionId,String reviewerEmail); Page<Review> findByMentorEmail(String mentorEmail,Pageable pageable); Page<Review> findByReviewerEmail(String reviewerEmail,Pageable pageable); @Query("select avg(r.rating) from Review r where r.mentorEmail=:email") Double findAverageRating(@Param("email") String email); }

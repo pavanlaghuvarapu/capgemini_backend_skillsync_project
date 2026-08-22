@@ -1,0 +1,4 @@
+package com.skillsync.session.entity;
+import jakarta.persistence.*; import lombok.*; import java.time.LocalDateTime;
+@Entity @Table(name="reviews",uniqueConstraints=@UniqueConstraint(name="uk_review_session_reviewer",columnNames={"session_id","reviewer_email"})) @Getter @Setter @Builder @NoArgsConstructor @AllArgsConstructor
+public class Review { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(name="session_id",nullable=false) private Long sessionId; @Column(name="reviewer_email",nullable=false) private String reviewerEmail; @Column(name="mentor_email",nullable=false) private String mentorEmail; @Column(nullable=false) private Integer rating; @Column(length=1000) private String comment; @Column(nullable=false,updatable=false) private LocalDateTime createdAt; @PrePersist void prePersist(){createdAt=LocalDateTime.now();} }
