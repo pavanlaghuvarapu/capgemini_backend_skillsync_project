@@ -15,11 +15,23 @@ public class RabbitMQConfig {
     public static final String EXCHANGE =
             "skillsync.session.exchange";
 
-    public static final String ROUTING_KEY =
+    public static final String QUEUE =
+            "skillsync.notification.session.queue";
+
+    public static final String SESSION_CREATED =
             "session.created";
 
-    public static final String QUEUE =
-            "skillsync.notification.session.created.queue";
+    public static final String SESSION_ACCEPTED =
+            "session.accepted";
+
+    public static final String SESSION_REJECTED =
+            "session.rejected";
+
+    public static final String SESSION_COMPLETED =
+            "session.completed";
+
+    public static final String SESSION_CANCELLED =
+            "session.cancelled";
 
     @Bean
     public DirectExchange sessionExchange() {
@@ -27,16 +39,48 @@ public class RabbitMQConfig {
     }
 
     @Bean
-    public Queue sessionCreatedNotificationQueue() {
+    public Queue notificationQueue() {
         return new Queue(QUEUE, true);
     }
 
     @Bean
-    public Binding sessionCreatedBinding() {
+    public Binding createdBinding() {
         return BindingBuilder
-                .bind(sessionCreatedNotificationQueue())
+                .bind(notificationQueue())
                 .to(sessionExchange())
-                .with(ROUTING_KEY);
+                .with(SESSION_CREATED);
+    }
+
+    @Bean
+    public Binding acceptedBinding() {
+        return BindingBuilder
+                .bind(notificationQueue())
+                .to(sessionExchange())
+                .with(SESSION_ACCEPTED);
+    }
+
+    @Bean
+    public Binding rejectedBinding() {
+        return BindingBuilder
+                .bind(notificationQueue())
+                .to(sessionExchange())
+                .with(SESSION_REJECTED);
+    }
+
+    @Bean
+    public Binding completedBinding() {
+        return BindingBuilder
+                .bind(notificationQueue())
+                .to(sessionExchange())
+                .with(SESSION_COMPLETED);
+    }
+
+    @Bean
+    public Binding cancelledBinding() {
+        return BindingBuilder
+                .bind(notificationQueue())
+                .to(sessionExchange())
+                .with(SESSION_CANCELLED);
     }
 
     @Bean

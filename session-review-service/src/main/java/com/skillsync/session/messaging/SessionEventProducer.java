@@ -13,7 +13,53 @@ public class SessionEventProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void publishSessionCreated(SessionCreatedEvent event) {
-        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE, RabbitMQConfig.ROUTING_KEY, event);
+
+    public void publishSessionCreated(SessionEvent event) {
+
+        rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE,
+                RabbitMQConfig.SESSION_CREATED,
+                event
+        );
+    }
+
+
+    public void publishSessionAccepted(SessionEvent event) {
+
+        rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE,
+                RabbitMQConfig.SESSION_ACCEPTED,
+                event
+        );
+    }
+
+
+    public void publishSessionRejected(SessionEvent event) {
+
+        rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE,
+                RabbitMQConfig.SESSION_REJECTED,
+                event
+        );
+    }
+
+
+    public void publishSessionCompleted(SessionEvent event) {
+
+        rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE,
+                RabbitMQConfig.SESSION_COMPLETED,
+                event
+        );
+    }
+
+
+    public void publishSessionCancelled(SessionEvent event) {
+
+        rabbitTemplate.convertAndSend(
+                RabbitMQConfig.EXCHANGE,
+                RabbitMQConfig.SESSION_CANCELLED,
+                event
+        );
     }
 }

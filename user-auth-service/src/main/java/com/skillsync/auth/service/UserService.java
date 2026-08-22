@@ -27,7 +27,7 @@ public class UserService {
 		return toResponse(findByEmail(currentEmail()));
 	}
 
-	//updating user details
+	// updating user details
 	public UserResponse updateMe(UserRequest request) {
 		User user = findByEmail(currentEmail());
 		user.setName(request.getName());
@@ -38,7 +38,7 @@ public class UserService {
 	/**
 	 * Internal service-to-service operation used only after admin mentor approval.
 	 */
-	//updating role 
+	// updating role
 	public void updateRole(String email, String role) {
 		User user = findByEmail(email);
 		Role newRole;

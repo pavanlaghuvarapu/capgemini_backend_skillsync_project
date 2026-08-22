@@ -35,15 +35,13 @@ public class AuthService {
 		if (userRepository.existsByEmail(request.getEmail())) {
 			throw new BadRequestException("Email is already registered");
 		}
-
-		// Every new registration is always ROLE_LEARNER.
-		// There is no way to register as ROLE_ADMIN through this API.
 		User user = User.builder().name(request.getName()).email(request.getEmail())
 				.password(passwordEncoder.encode(request.getPassword())).role(Role.ROLE_LEARNER).build();
 
 		User saved = userRepository.save(user);
 		return modelMapper.map(saved, UserResponse.class);
 	}
+	
 
 	// login
 	public LoginResponse login(LoginRequest request) {
@@ -53,9 +51,8 @@ public class AuthService {
 		if (!user.isEnabled() || !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
 			throw new BadRequestException("Invalid email or password");
 		}
-
 		String token = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRole().name());
-
+		
 		return LoginResponse.builder().token(token).userId(user.getId()).email(user.getEmail())
 				.role(user.getRole().name()).build();
 	}

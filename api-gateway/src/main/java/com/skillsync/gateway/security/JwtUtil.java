@@ -8,11 +8,6 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 
-/**
- * Validates JWT tokens at the Gateway. Downstream services do not
- * repeat this validation - they trust the Gateway and simply read
- * the X-Auth-* headers that this filter adds.
- */
 @Component
 public class JwtUtil {
 

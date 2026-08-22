@@ -1,11 +1,6 @@
-package com.skillsync.notification.messaging;
+package com.skillsync.session.messaging;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
+import lombok.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -14,11 +9,19 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class SessionCreatedEvent {
+public class SessionEvent {
+
     private UUID eventId;
+
     private Long sessionId;
+
     private String learnerEmail;
+
     private String mentorEmail;
+
     private String topic;
+
     private LocalDateTime scheduledAt;
+
+    private String eventType;
 }
